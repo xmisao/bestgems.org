@@ -491,6 +491,14 @@ get "/api/v2/gems.json" do
   end
 end
 
+get "/api/v2/gems/:name.json" do
+  api_handler do
+    gem = expect(Gems.fetch_gem_by_name(params[:name]))
+
+    gem.to_hash.to_json
+  end
+end
+
 get "/api/v2/gems/:name/trends.json" do
   api_handler do
     gem = expect(Gems.fetch_gem_by_name(params[:name]))
